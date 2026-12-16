@@ -6,6 +6,35 @@ All notable changes to `phil/edit-lock-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.3.0-alpha - 2026-12-16
+
+`BlockStore` gains `descendants()`. See [Blocks that hold blocks](doc/blocks.md#blocks-that-hold-blocks).
+
+### Added
+
+- `EditLocks::whileHolding()` takes, as a fourth argument, the other parts a write changes, read within the claim: the
+  write is refused with `LeaseHeld` while another holder holds one of them.
+
+### Changed
+
+- `BlockStore::descendants(string $resource, string $blockId): array` names the blocks the store keeps inside a block,
+  at any depth; every block store implements it.
+- Requires `phil/ujo` 0.2, the minor version published on 2026-12-15, and no earlier one.
+
+### Security
+
+- The lease of a block that holds blocks — a toggle, columns — no longer lets its holder replace or remove the blocks
+  another holder holds inside it. The lease was checked on the identifier of the block alone, while the save, or the
+  removal, carried every block nested in it: a writer could overwrite a block another writer was editing, in the block
+  store and in the editors of the others. `BlockSaves` now refuses the save with `LeaseHeld`, within the claim that
+  checks the lease, when another holder holds a block nested in the saved block or one the block store keeps inside
+  it, and the removal when another holder holds one the block store keeps inside it. The collaboration controller
+  leaves out a save or a removal of a block that holds the block its writer is in.
+- Requires `symfony/http-foundation` 8.2.2: the security releases of Symfony of 2026-12-16 fix the advisories on the
+  earlier versions, which are no longer accepted. The advisories fixed: `symfony/http-foundation` `CVE-2026-149603`
+  (high), `CVE-2026-149628` (high), `CVE-2026-151726` (high), `CVE-2026-149601`, `CVE-2026-149602`, `CVE-2026-149622`,
+  `CVE-2026-151222` and `CVE-2026-150267`.
+
 ## 0.2.2-alpha - 2026-12-08
 
 Documentation only.

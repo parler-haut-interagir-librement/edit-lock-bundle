@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=54b16510aef1f65a51614448bb1331754acb05b5dc837ccc74568fe1dc027a19 -->
+<!-- phil-dev source-sha256=be6a5be216c4da2d29da338039b7c7311fb72ee2d1ce73b441ed70ddbed4da28 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -7,9 +7,37 @@ Tous les changements notables de `phil/edit-lock-bundle` sont consignés dans ce
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
 
-## Non publié
+## 0.3.0-alpha - 2026-12-16
 
-La prochaine version est la 0.2.2-alpha.
+`BlockStore` gagne `descendants()`. Voir [Les blocs qui portent des blocs](doc/fr/blocks.md#les-blocs-qui-portent-des-blocs).
+
+### Ajouté
+
+- `EditLocks::whileHolding()` reçoit, en quatrième argument, les autres parties qu'une écriture modifie, lues dans la
+  réclamation : l'écriture est refusée par `LeaseHeld` tant qu'un autre détenteur détient l'une d'elles.
+
+### Modifié
+
+- `BlockStore::descendants(string $resource, string $blockId): array` nomme les blocs que le magasin conserve dans un
+  bloc, à toute profondeur ; chaque magasin de blocs l'implémente.
+- Exige `phil/ujo` 0.2, la version mineure publiée le 2026-12-15, et aucune plus ancienne.
+
+### Sécurité
+
+- Le bail d'un bloc qui porte des blocs — une bascule, des colonnes — ne permet plus à son détenteur de remplacer ou de
+  retirer les blocs qu'un autre détenteur détient à l'intérieur. Le bail était vérifié sur le seul identifiant du bloc,
+  alors que l'enregistrement, ou le retrait, emportait chaque bloc imbriqué : un rédacteur pouvait écraser un bloc
+  qu'un autre rédacteur modifiait, dans le magasin de blocs et dans l'éditeur des autres. `BlockSaves` refuse désormais
+  l'enregistrement par `LeaseHeld`, dans la réclamation qui vérifie le bail, quand un autre détenteur détient un bloc
+  imbriqué dans le bloc enregistré ou un bloc que le magasin conserve à l'intérieur, et le retrait quand un autre
+  détenteur détient un bloc que le magasin conserve à l'intérieur. Le contrôleur de collaboration écarte
+  l'enregistrement ou le retrait d'un bloc qui porte le bloc où se trouve son rédacteur.
+- Exige `symfony/http-foundation` en 8.2.2 : les versions de sécurité de Symfony du 2026-12-16 corrigent les avis sur
+  les versions antérieures, qui ne sont plus acceptées. Les avis corrigés : `symfony/http-foundation` `CVE-2026-149603`
+  (élevé), `CVE-2026-149628` (élevé), `CVE-2026-151726` (élevé), `CVE-2026-149601`, `CVE-2026-149602`,
+  `CVE-2026-149622`, `CVE-2026-151222` et `CVE-2026-150267`.
+
+## 0.2.2-alpha - 2026-12-08
 
 Documentation seulement.
 
