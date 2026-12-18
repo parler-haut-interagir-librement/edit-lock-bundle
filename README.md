@@ -1,5 +1,7 @@
 # phil/edit-lock-bundle
 
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/parler-haut-interagir-librement/edit-lock-bundle/badge)](https://scorecard.dev/viewer/?uri=github.com/parler-haut-interagir-librement/edit-lock-bundle)
+
 **One writer per block: edit leases, presence and block saves pushed through Mercure, for Symfony applications.**
 
 phil/edit-lock-bundle lets several people edit the same resource without overwriting each other. A writer who enters
@@ -79,7 +81,7 @@ phil_edit_lock:
 
 ## Requirements
 
-PHP 8.5 or later, Symfony 8.2, Doctrine DBAL 4 and ORM 3, `phil/ujo`. For pushed updates, MercureBundle and a Mercure
+PHP 8.5 or later, Symfony 8.2.2, Doctrine DBAL 4 and ORM 3, `phil/ujo`. For pushed updates, MercureBundle and a Mercure
 hub; for the controller, Stimulus 3 and `phil/block-editor-bundle`.
 
 ## Contributing
