@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=b7a5ee7f2d76d17b7cdc3b9c5d40af61677a1cc7ecfd46ad6b32282709177530 -->
+<!-- phil-dev source-sha256=633dcabc8c6913891f520897b55b737a4fc8ef30a4fbf02628ca406a0c16e648 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,12 @@
 Tous les changements notables de `phil/edit-lock-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.3.3-alpha - 2026-12-26
+
+### Modifié
+
+- Accepte `phil/ujo` 0.4, la version mineure qu'ouvre sa branche principale, ainsi que 0.3.
 
 ## 0.3.2-alpha - 2026-12-22
 
