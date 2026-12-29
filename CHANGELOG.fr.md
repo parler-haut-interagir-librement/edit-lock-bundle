@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=633dcabc8c6913891f520897b55b737a4fc8ef30a4fbf02628ca406a0c16e648 -->
+<!-- phil-dev source-sha256=a70e35005b9561f2f07f79650c1cf243358488ec5bf0475ee66feb1897e1bccf -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,29 @@
 Tous les changements notables de `phil/edit-lock-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.4.0-alpha - 2026-12-29
+
+### Ajouté
+
+- Le texte d'une modification refusée parce qu'un autre rédacteur détient le bloc est montré dans la cible `lost`, à
+  copier, et le bloc revient à ce qu'il était. Nouveaux libellés : `reverted`, `yourText`, `copy`, `copied` et
+  `dismiss`.
+
+### Corrigé
+
+- Chaque bloc touché par une modification est enregistré ou retiré chez les autres, et pas seulement celui où la
+  personne écrit : un paragraphe coupé en deux ne montre plus sa fin deux fois, et un bloc supprimé ou fusionné quitte
+  leurs pages et le magasin de blocs. Ce que le réseau a refusé est renvoyé.
+- Un éditeur fermé pendant un changement de bloc ne laisse plus le bloc suivant verrouillé jusqu'à l'expiration de son
+  bail.
+- Le bouton « Reprendre » prend la couleur de marque du site, donnée par PHIL UX.
+
+### Sécurité
+
+- [Le hub](doc/fr/mercure.md#le-hub) demande un hub Mercure 1.1.10 ou plus récent, ou FrankenPHP 1.14.3 ou plus récent
+  pour son hub intégré : sur Mercure 1.1.7 à 1.1.9, un seul abonné peut ralentir toute la publication du hub
+  (GHSA-rfxm-m5vr-5j49, haute), ce qu'aucune version du bundle ni de ses dépendances ne ferme.
 
 ## 0.3.3-alpha - 2026-12-26
 

@@ -6,6 +6,27 @@ All notable changes to `phil/edit-lock-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.4.0-alpha - 2026-12-29
+
+### Added
+
+- The text of a change refused because another writer holds the block is shown in the `lost` target, to copy, and the
+  block goes back to what it was. New labels: `reverted`, `yourText`, `copy`, `copied` and `dismiss`.
+
+### Fixed
+
+- Every block a change touches is saved or removed for the other writers, not only the one the writer is in: a paragraph
+  split in two no longer shows its end twice, and a block deleted or merged leaves their pages and the block store. What
+  the network refused is sent again.
+- An editor closed while the writer changes blocks no longer leaves the next block locked until its lease expires.
+- The *Take over* button takes the site's brand colour from PHIL UX.
+
+### Security
+
+- [The hub](doc/mercure.md#the-hub) asks for a Mercure hub 1.1.10 or later, or FrankenPHP 1.14.3 or later for its
+  built-in hub: on Mercure 1.1.7 to 1.1.9, one subscriber can stall publishing for the whole hub (GHSA-rfxm-m5vr-5j49,
+  high), which no release of the bundle or of its dependencies closes.
+
 ## 0.3.3-alpha - 2026-12-26
 
 ### Changed
