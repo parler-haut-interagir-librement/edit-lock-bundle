@@ -6,6 +6,13 @@ All notable changes to `phil/edit-lock-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.4.1-alpha - 2027-01-01
+
+### Fixed
+
+- The stylesheet no longer asks for `--phil-color-accent`, which `phil/ux-css` does not declare, before the brand colour:
+  an application that set it for the *Take over* button sets `--pel-accent`.
+
 ## 0.4.0-alpha - 2026-12-29
 
 ### Added

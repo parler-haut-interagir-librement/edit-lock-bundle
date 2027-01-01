@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=a70e35005b9561f2f07f79650c1cf243358488ec5bf0475ee66feb1897e1bccf -->
+<!-- phil-dev source-sha256=a6bce4c8a77497ebab647c06d5255e3f3fbbf0ec587edbea3d8f5e5ec9476a65 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,13 @@
 Tous les changements notables de `phil/edit-lock-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.4.1-alpha - 2027-01-01
+
+### Corrigé
+
+- La feuille de style ne demande plus `--phil-color-accent`, que `phil/ux-css` ne déclare pas, avant la couleur de
+  marque : une application qui lui donnait une valeur pour le bouton « Reprendre » la donne à `--pel-accent`.
 
 ## 0.4.0-alpha - 2026-12-29
 
